@@ -1,0 +1,36 @@
+schemaVersion: 1
+slug: enterprise-issue-workflow
+title: 企业级敏捷项目协作、可配置审批状态机与防冲突排班平台
+benchmark: Plane (64k+★) / Cal.com (40k+★)
+ciWorkflow: course-check.yml
+modules:
+  - id: collab-prd
+    ciJob: check-01-prd
+    needs: []
+  - id: collab-ui-design
+    ciJob: check-02a-ui-design
+    needs: [collab-prd]
+  - id: collab-contract-er
+    ciJob: check-02b-contract
+    needs: [collab-prd]
+  - id: collab-be-bootstrap
+    ciJob: check-03a-be-boot
+    needs: [collab-contract-er]
+  - id: collab-fe-bootstrap
+    ciJob: check-03b-fe-boot
+    needs: [collab-ui-design]
+  - id: collab-workflow-rbac
+    ciJob: check-04a-workflow
+    needs: [collab-be-bootstrap]
+  - id: collab-booking-webhook
+    ciJob: check-04b-booking
+    needs: [collab-be-bootstrap, collab-workflow-rbac]
+  - id: collab-workspace-app
+    ciJob: check-04c-console
+    needs: [collab-fe-bootstrap, collab-be-bootstrap]
+  - id: collab-security-eval
+    ciJob: check-05-eval
+    needs: [collab-booking-webhook, collab-workspace-app]
+  - id: collab-docker-release
+    ciJob: check-06-release
+    needs: [collab-security-eval]

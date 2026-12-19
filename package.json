@@ -1,0 +1,16 @@
+{
+  "name": "enterprise-issue-workflow",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "SuperUnknown Course Pipeline #6: PlaneFlow Multi-Tenant Issue Workflow, RBAC Audit & Conflict-Free Booking",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test tests/collab-security-booking.test.mjs",
+    "eval": "node eval/run-eval.mjs",
+    "verify:all": "node checks/verify.mjs --all"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
