@@ -1,2 +1,45 @@
-# TODO_STARTER_PLACEHOLDER
 openapi: 3.1.0
+info:
+  title: PlaneFlow Enterprise Issue Workflow & Booking API
+  version: 1.0.0
+paths:
+  /api/health:
+    get:
+      summary: Service health probe
+      responses:
+        '200': { description: OK }
+  /api/issues:
+    get:
+      summary: List tenant-scoped issues
+      parameters:
+        - { name: X-Tenant-Id, in: header, required: true, schema: { type: string } }
+        - { name: X-User-Role, in: header, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Issue list }
+    post:
+      summary: Create issue in BACKLOG (OWNER / MEMBER only)
+      responses:
+        '201': { description: Created }
+        '403': { description: ROLE_FORBIDDEN }
+  /api/issues/{issueId}/transition:
+    post:
+      summary: Transition issue status with FSM & RBAC approval guard
+      responses:
+        '200': { description: Transitioned and audit logged }
+        '403': { description: TENANT_FORBIDDEN / ROLE_FORBIDDEN }
+        '409': { description: INVALID_TRANSITION }
+  /api/bookings:
+    get:
+      summary: List tenant-scoped schedule bookings
+      responses:
+        '200': { description: Booking list }
+    post:
+      summary: Reserve half-open interval [startMs, endMs) slot without overlap
+      responses:
+        '201': { description: Booked }
+        '409': { description: SLOT_CONFLICT }
+  /api/audit-logs:
+    get:
+      summary: Query immutable tenant audit logs and signed webhook outbox
+      responses:
+        '200': { description: Audit log timeline }

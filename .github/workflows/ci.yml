@@ -1,0 +1,20 @@
+name: PlaneFlow Production CI Gate
+
+on:
+  push:
+    branches: [main, solution]
+  pull_request:
+
+jobs:
+  security-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Run RBAC & 15-concurrency booking tests
+        run: node --test tests/collab-security-booking.test.mjs
+      - name: Run 12-scenario multi-tenant security eval gate
+        run: node eval/run-eval.mjs
+      - name: Verify production Docker image builds cleanly
+        run: docker build -t planeflow-collab:ci .

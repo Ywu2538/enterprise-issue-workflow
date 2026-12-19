@@ -1,2 +1,66 @@
-<!-- TODO_STARTER_PLACEHOLDER -->
-<!doctype html><html lang="zh-CN"><body>TODO</body></html>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlaneFlow · 企业级敏捷项目协作与防冲突排班平台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">PF</span>
+        <div>
+          <h1>PlaneFlow 协同工作台</h1>
+          <p>多租户隔离 · 可配置审批状态机 · 半开区间防冲突排班</p>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button type="button" class="tab active" data-view="board">敏捷看板与审批流</button>
+        <button type="button" class="tab" data-view="booking">防冲突排班日历</button>
+        <button type="button" class="tab" data-view="audit">RBAC 审计与 Webhook</button>
+      </nav>
+      <div class="ctx">
+        <select id="tenant-select">
+          <option value="acme">租户：Acme 研发空间</option>
+          <option value="beta">租户：Beta 独立空间</option>
+        </select>
+        <select id="role-select">
+          <option value="OWNER">角色：OWNER（管理员）</option>
+          <option value="MEMBER">角色：MEMBER（研发）</option>
+          <option value="GUEST">角色：GUEST（只读访客）</option>
+        </select>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="toast" class="toast hidden" role="status"></div>
+
+      <section id="view-board" class="panel">
+        <div class="bar">
+          <input id="new-issue-title" placeholder="输入新工单标题（将进入 BACKLOG）" />
+          <button type="button" id="btn-create-issue" class="btn-primary">新建工单</button>
+        </div>
+        <div id="kanban-board" class="kanban-grid"></div>
+      </section>
+
+      <section id="view-booking" class="panel hidden">
+        <div class="bar">
+          <button type="button" id="btn-book-14" class="btn-primary">预约 14:00-15:00（测重叠拦截）</button>
+          <button type="button" id="btn-book-15" class="btn-ok">预约紧邻 15:00-16:00（半开区间放行）</button>
+          <button type="button" id="btn-stress-booking" class="btn-warn">15 并发争抢同一时段压测</button>
+        </div>
+        <div id="booking-stress-box" class="stress-box hidden"></div>
+        <div id="booking-list" class="list-box"></div>
+      </section>
+
+      <section id="view-audit" class="panel hidden">
+        <div class="bar">
+          <button type="button" id="btn-cross-tenant" class="btn-danger">演练跨租户越权操作 Beta 工单 (403)</button>
+        </div>
+        <div id="audit-list" class="list-box"></div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

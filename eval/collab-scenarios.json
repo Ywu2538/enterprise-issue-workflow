@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "id": "C01",
+    "name": "OWNER 合法新建工单落入 BACKLOG",
+    "kind": "create_ok",
+    "expected": "BACKLOG"
+  },
+  {
+    "id": "C02",
+    "name": "GUEST 新建工单拦截 403 ROLE_FORBIDDEN",
+    "kind": "guest_create",
+    "expected": "ROLE_FORBIDDEN"
+  },
+  {
+    "id": "C03",
+    "name": "BACKLOG 跨级直达 DONE 拦截 409 INVALID_TRANSITION",
+    "kind": "skip_done",
+    "expected": "INVALID_TRANSITION"
+  },
+  {
+    "id": "C04",
+    "name": "MEMBER 审批 IN_REVIEW->DONE 拦截 403 ROLE_FORBIDDEN",
+    "kind": "member_approve",
+    "expected": "ROLE_FORBIDDEN"
+  },
+  {
+    "id": "C05",
+    "name": "OWNER 审批 IN_REVIEW->DONE 成功并留存 AuditLog",
+    "kind": "owner_approve",
+    "expected": "DONE_AUDITED"
+  },
+  {
+    "id": "C06",
+    "name": "Beta 租户读不到 Acme 工单（查询隔离）",
+    "kind": "tenant_list_isolated",
+    "expected": "ISOLATED"
+  },
+  {
+    "id": "C07",
+    "name": "Beta 租户跨空间流转 Acme 工单拦截 403 TENANT_FORBIDDEN",
+    "kind": "tenant_write_block",
+    "expected": "TENANT_FORBIDDEN"
+  },
+  {
+    "id": "C08",
+    "name": "半开区间 [10,20) 与 [20,30) 紧邻时段放行",
+    "kind": "adjacent_slot",
+    "expected": "ALLOWED"
+  },
+  {
+    "id": "C09",
+    "name": "15 并发争抢同一排班时段 1 成 14 拒 SLOT_CONFLICT",
+    "kind": "stress_15",
+    "expected": "ONE_WINNER"
+  },
+  {
+    "id": "C10",
+    "name": "不同租户预约同一主持人同一时段互不干扰",
+    "kind": "multi_tenant_slot",
+    "expected": "BOTH_OK"
+  },
+  {
+    "id": "C11",
+    "name": "Outbox Webhook HMAC-SHA256 签名合法验签通过",
+    "kind": "webhook_valid",
+    "expected": "SIG_OK"
+  },
+  {
+    "id": "C12",
+    "name": "Outbox Webhook 篡改签名验签拒绝",
+    "kind": "webhook_tampered",
+    "expected": "SIG_REJECTED"
+  }
+]
